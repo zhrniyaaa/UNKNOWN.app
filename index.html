@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090a0f">
+<meta name="description" content="UNKNOWN — A space for the things you save but never do. Discover ideas, try something new, and turn screen time into your own time.">
+<title>UNKNOWN. — Make room for more.</title>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://picsum.photos">
+<style>
+:root{
+  --bg:#090a0f;--panel:#12141d;--panel2:#1a1d29;--ink:#f4f2f8;--muted:#a3a4b6;--soft:#6e7082;
+  --line:#ffffff14;--purple:#8b70df;--lilac:#c0a7ff;--pink:#ed9bc8;--blue:#68a5df;
+  --acid:#d7ff8a;--electric:#9b8cff;--coral:#ff9fba;--radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;overflow-x:hidden;letter-spacing:-.01em}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+/* Lightweight ambient — no heavy grain or multi-layer blurs */
+.ambient{position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 12% 0%,#7655a622,transparent 40%),radial-gradient(ellipse at 88% 30%,#4666b412,transparent 38%)}
+
+.top{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 4.5vw;border-bottom:1px solid var(--line);background:#090a0fe8;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);position:sticky;top:0;z-index:30}
+.brand{font:700 22px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;letter-spacing:-1.6px}
+.brand i{color:var(--pink);font-style:normal}
+.nav{display:flex;gap:22px;color:var(--muted);font-size:13px}
+.nav a:hover{color:#fff}
+.actions{display:flex;gap:8px;align-items:center}
+.btn{border:1px solid var(--line);border-radius:4px;padding:10px 16px;background:#ffffff08;font-size:12px;font-weight:700;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px);background:#ffffff12}
+.btn.primary{background:var(--acid);color:#11140c;border:0}
+.btn.primary:hover{background:#e6ffb2}
+.btn.text{border:0;background:none;color:var(--muted)}
+
+.hero{max-width:1280px;margin:0 auto;padding:72px 4.5vw 64px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.eyebrow{color:var(--acid);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.eyebrow:before{content:"";width:20px;height:1px;background:var(--acid)}
+h1,h2,h3,p{margin-top:0}
+.hero h1{font:750 clamp(56px,9vw,120px)/.8 -apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;letter-spacing:-.1em;margin:18px 0}
+.hero h1 span{color:transparent;-webkit-text-stroke:1px #b9a7ff}
+.hero-copy{max-width:420px;color:var(--muted);font-size:15px;line-height:1.75}
+.hero-cta{display:flex;gap:10px;margin:24px 0 28px;flex-wrap:wrap}
+.micro{font-size:11px;color:var(--soft);letter-spacing:.3px}
+.hero-art{height:440px;position:relative}
+.hero-photo{position:absolute;inset:0 6% 0 8%;border-radius:40% 40% 14px 14px;overflow:hidden;border:1px solid #ffffff20;transform:rotate(1.5deg)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.7) brightness(.82)}
+.hero-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#090a0faa,transparent 65%),linear-gradient(125deg,#a48bff28,transparent 50%)}
+.float-card{position:absolute;background:#11131dee;border:1px solid #ffffff18;border-radius:4px;padding:12px 14px}
+.float-card.one{left:-2%;top:14%}
+.float-card.two{right:0;bottom:8%}
+.float-card b{display:block;font:600 16px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;margin:3px 0}
+.float-card small{color:var(--muted);font-size:9px;letter-spacing:1px;text-transform:uppercase}
+.orb{position:absolute;width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--acid),var(--electric),var(--coral));opacity:.55;right:0;top:0;filter:blur(.5px)}
+
+.section{max-width:1280px;margin:0 auto;padding:56px 4.5vw}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}
+.section h2{font:700 clamp(28px,4.5vw,48px)/1 -apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;letter-spacing:-.07em;margin:10px 0}
+.section-sub{color:var(--muted);max-width:380px;line-height:1.65;font-size:14px}
+.mosaic{display:grid;grid-template-columns:1.25fr .75fr .75fr;grid-template-rows:200px 200px;gap:10px}
+.tile{position:relative;overflow:hidden;border-radius:4px;background:var(--panel);border:1px solid var(--line)}
+.tile:first-child{grid-row:span 2}
+.tile img{width:100%;height:100%;object-fit:cover;filter:brightness(.78) saturate(.75);transition:transform .5s}
+.tile:hover img{transform:scale(1.04)}
+.tile:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#090a0fc8,transparent 60%)}
+.tile-copy{position:absolute;z-index:1;left:16px;bottom:14px}
+.tile-copy small{color:var(--acid);text-transform:uppercase;letter-spacing:1.2px;font-size:9px;font-weight:700}
+.tile-copy h3{font:600 18px/1.15 -apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;margin:5px 0 0}
+
+.ticker{overflow:hidden;border-block:1px solid #ffffff12;padding:12px 0;margin:18px 0;color:#b8b4c8;font-size:10px;letter-spacing:2.5px;white-space:nowrap}
+.ticker-track{display:inline-block;animation:ticker 40s linear infinite}
+@keyframes ticker{to{transform:translateX(-50%)}}
+
+.atlas{max-width:1280px;margin:0 auto;padding:64px 4.5vw 72px}
+.atlas-top{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:20px}
+.atlas-title{font:750 clamp(36px,6vw,72px)/.88 -apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;letter-spacing:-.09em;margin:10px 0 0}
+.atlas-note{max-width:260px;color:var(--muted);font-size:13px;line-height:1.65}
+.atlas-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0;flex-wrap:wrap}
+.atlas-filters{display:flex;gap:6px;flex-wrap:wrap}
+.atlas-filters button{border:1px solid #ffffff20;background:transparent;color:#b0b1c0;padding:8px 12px;border-radius:2px;font-size:10px;letter-spacing:.8px;text-transform:uppercase}
+.atlas-filters button.active,.atlas-filters button:hover{background:var(--acid);color:#111;border-color:var(--acid)}
+.atlas-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:160px;gap:8px}
+.atlas-item{position:relative;overflow:hidden;background:#171923;min-height:140px;cursor:pointer;border-radius:2px;contain:layout style paint}
+.atlas-item:nth-child(5n+1){grid-row:span 2}
+.atlas-item img{width:100%;height:100%;object-fit:cover;filter:saturate(.7) brightness(.82);transition:transform .45s}
+.atlas-item:hover img{transform:scale(1.05);filter:saturate(.9) brightness(.92)}
+.atlas-item:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#08090f88,transparent 45%);pointer-events:none}
+.atlas-item span{position:absolute;z-index:1;bottom:10px;left:11px;font-size:9px;letter-spacing:1.2px;color:#fff;text-transform:uppercase}
+.atlas-load{display:flex;justify-content:center;margin-top:20px}
+.atlas-load button{min-width:170px;padding:13px 18px}
+
+.motion-band{margin:28px 4.5vw 0;max-width:1200px;display:grid;grid-template-columns:1fr 1fr;min-height:260px;background:#11131b;border:1px solid #ffffff14;border-radius:4px;overflow:hidden}
+.motion-copy{padding:clamp(22px,4vw,48px);display:flex;flex-direction:column;justify-content:center}
+.motion-copy h2{font:700 clamp(28px,4vw,48px)/.9 -apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;letter-spacing:-.07em;margin:12px 0}
+.motion-copy p{max-width:320px;color:var(--muted);line-height:1.65;font-size:13px}
+.motion-visual{position:relative;min-height:220px;background:#171923}
+.motion-visual video{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;filter:brightness(.7) saturate(.65)}
+.motion-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#11131b55,transparent)}
+
+.manifesto{border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center;padding:72px 5vw;background:radial-gradient(ellipse at 50% 50%,#8b70df14,transparent 60%)}
+.manifesto h2{font:700 clamp(30px,5vw,56px)/1.1 -apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;letter-spacing:-.07em;max-width:820px;margin:14px auto}
+.manifesto h2 span{color:var(--pink)}
+.manifesto p{color:var(--muted);max-width:480px;margin:16px auto;line-height:1.7;font-size:14px}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.step{padding:22px;border:1px solid var(--line);border-radius:4px;background:linear-gradient(145deg,#ffffff07,#ffffff02)}
+.step-num{font:500 11px -apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;color:var(--acid)}
+.step h3{font:600 20px -apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;margin:20px 0 8px}
+.step p{color:var(--muted);line-height:1.65;font-size:13px}
+
+.footer{padding:28px 4.5vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;color:var(--soft);font-size:11px;gap:12px;flex-wrap:wrap}
+
+/* App shell (kept lean) */
+.app-shell{display:none;max-width:1200px;margin:0 auto;padding:28px 4vw 80px;grid-template-columns:180px minmax(0,1fr) 230px;gap:20px}
+.side{position:sticky;top:84px;align-self:start}
+.side-menu{display:grid;gap:4px}
+.side-menu button{text-align:left;padding:11px;border-radius:8px;color:var(--muted);font-size:13px}
+.side-menu button.active,.side-menu button:hover{background:#ffffff0c;color:#fff}
+.side-menu span{display:inline-block;width:22px;color:var(--pink)}
+.panel{border:1px solid var(--line);background:#19171fcc;border-radius:12px;padding:14px;margin-bottom:12px}
+.profile-mini{display:flex;gap:10px;align-items:center}
+.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),var(--blue));font-weight:700}
+.muted{color:var(--muted)}
+.tiny{font-size:11px;color:var(--soft)}
+.feed-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.feed-head h2{font:600 26px -apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;letter-spacing:-1px;margin:0}
+.stories{display:flex;gap:12px;overflow:auto;padding:2px 0 16px;-webkit-overflow-scrolling:touch}
+.story{flex:none;text-align:center;font-size:10px;color:var(--muted)}
+.story-ring{width:52px;height:52px;padding:2px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--purple),var(--blue));margin-bottom:5px}
+.story-ring img{width:100%;height:100%;object-fit:cover;border:2px solid var(--bg);border-radius:50%}
+.post{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;margin-bottom:14px}
+.post-top{padding:12px 14px;display:flex;align-items:center;justify-content:space-between}
+.post-user{display:flex;align-items:center;gap:8px}
+.post-user img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.post-photo{height:300px;position:relative;background:var(--panel2)}
+.post-photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.8)}
+.post-photo span{position:absolute;bottom:12px;left:12px;background:#111014c4;padding:6px 10px;border:1px solid var(--line);border-radius:6px;font-size:10px}
+.post-body{padding:12px 14px}
+.post-body p{font-size:13px;line-height:1.65;color:#d2cbd9}
+.post-actions{display:flex;gap:14px;border-top:1px solid var(--line);padding-top:10px}
+.post-actions button{color:var(--muted);font-size:12px}
+.post-actions button:hover{color:var(--pink)}
+.right-card h4{font:600 13px -apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;margin:0 0 10px}
+.challenge-mini{padding:10px 0;border-top:1px solid var(--line)}
+.challenge-mini b{font-size:12px}
+.challenge-mini p{font-size:11px;color:var(--muted);margin:4px 0 0;line-height:1.45}
+.view{display:none}
+.view.active{display:block}
+.view-title{font:600 28px -apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;letter-spacing:-1.2px;margin:0 0 6px}
+.view-desc{color:var(--muted);font-size:13px;margin-bottom:18px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.challenge{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+.challenge img{width:100%;height:130px;object-fit:cover;filter:brightness(.8)}
+.challenge-content{padding:12px}
+.challenge-content small{font-size:9px;letter-spacing:1px;color:var(--pink);text-transform:uppercase}
+.challenge-content h3{font:600 16px -apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;margin:6px 0}
+.challenge-content p{font-size:12px;color:var(--muted);line-height:1.55;min-height:36px}
+.challenge-content button{margin-top:6px}
+.explore-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.explore-card{height:180px;position:relative;border-radius:12px;overflow:hidden}
+.explore-card img{width:100%;height:100%;object-fit:cover;filter:brightness(.72);transition:transform .4s}
+.explore-card:hover img{transform:scale(1.04)}
+.explore-card div{position:absolute;bottom:12px;left:14px}
+.explore-card h3{font:600 18px -apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;margin:4px 0}
+.form{display:grid;gap:11px}
+.form label{font-size:11px;color:var(--muted)}
+.form input,.form textarea,.form select{width:100%;padding:11px 12px;border:1px solid var(--line);background:#ffffff08;border-radius:8px;color:#fff;outline:none;margin-top:5px}
+.form input:focus,.form textarea:focus{border-color:var(--lilac)}
+.form textarea{min-height:90px;resize:vertical}
+.profile-cover{height:130px;border-radius:12px;background:linear-gradient(120deg,#7655a6,#b77ac2 50%,#4666b4);position:relative;overflow:hidden;margin-bottom:-30px}
+.profile-cover:after{content:"UNKNOWN.";position:absolute;right:14px;top:14px;font:700 36px -apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;color:#ffffff28}
+.profile-info{padding:0 14px 14px}
+.profile-info .avatar{width:60px;height:60px;border:3px solid var(--panel);font-size:20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.stat{background:#ffffff08;border-radius:8px;padding:10px}
+.stat b{display:block;font:600 18px -apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif}
+.stat span{font-size:9px;color:var(--muted)}
+.overlay{display:none;position:fixed;inset:0;background:#09080de8;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:80;align-items:center;justify-content:center;padding:16px}
+.overlay.open{display:flex}
+.modal{width:min(400px,100%);padding:24px;border:1px solid #ffffff20;border-radius:16px;background:#1a1720;position:relative}
+.close{position:absolute;right:14px;top:12px;color:var(--muted);font-size:20px}
+.modal h2{font:600 26px -apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;letter-spacing:-.8px;margin:8px 0}
+.modal p{color:var(--muted);font-size:13px;line-height:1.55}
+.modal .form{margin-top:16px}
+.switch-auth{text-align:center;font-size:12px;color:var(--muted);margin-top:14px}
+.switch-auth button{color:var(--pink)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#292330;border:1px solid #ffffff26;padding:10px 16px;border-radius:99px;z-index:100;font-size:12px;box-shadow:0 8px 28px #0008}
+.mobile-menu{display:none}
+
+@media(max-width:960px){
+  .app-shell{grid-template-columns:160px minmax(0,1fr)}
+  .app-right{display:none}
+  .hero{gap:20px}
+  .hero-art{height:380px}
+  .atlas-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:140px}
+}
+@media(max-width:700px){
+  .top{height:56px;padding:0 4vw}
+  .nav{display:none}
+  .actions .text{display:none}
+  .hero{grid-template-columns:1fr;padding:48px 4vw 40px;gap:8px}
+  .hero h1{font-size:clamp(52px,16vw,88px);letter-spacing:-.08em}
+  .hero-art{height:300px}
+  .hero-photo{inset:4px 8%;border-radius:36% 36% 12px 12px}
+  .float-card.one{left:0;top:8%}
+  .float-card.two{right:0;bottom:4%}
+  .section{padding:40px 4vw}
+  .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:180px 140px}
+  .tile:first-child{grid-column:span 2;grid-row:auto}
+  .steps{grid-template-columns:1fr}
+  .section-head{display:block}
+  .footer{flex-direction:column;align-items:flex-start}
+  .app-shell{display:none!important;padding:18px 4vw 88px;grid-template-columns:1fr}
+  .app-side,.app-right{display:none}
+  .post-photo{height:240px}
+  .cards,.explore-grid{grid-template-columns:1fr 1fr}
+  .mobile-menu{display:flex;position:fixed;bottom:0;left:0;right:0;background:#15131bf2;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);z-index:35;justify-content:space-around;padding:8px 2px calc(8px + env(safe-area-inset-bottom))}
+  .mobile-menu button{color:var(--muted);font-size:9px;display:grid;gap:3px;justify-items:center}
+  .mobile-menu button.active{color:var(--pink)}
+  .mobile-menu span{font-size:16px}
+  .feed-head h2{font-size:22px}
+  .atlas{padding:40px 4vw}
+  .atlas-top{display:block}
+  .atlas-note{margin-top:12px}
+  .atlas-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:120px}
+  .atlas-item:nth-child(5n+1){grid-row:span 1}
+  .motion-band{grid-template-columns:1fr;margin:16px 4vw}
+  .motion-visual{min-height:180px}
+  .atlas-tools{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<div class="ambient"></div>
+<header class="top">
+  <a class="brand" href="#" onclick="home();return false">UNKNOWN<i>.</i></a>
+  <nav class="nav">
+    <a href="#manifesto">The idea</a>
+    <a href="#discover-preview">Discover</a>
+    <a href="#field-atlas">The atlas</a>
+    <a href="#how">How it works</a>
+  </nav>
+  <div class="actions" id="publicActions">
+    <button class="btn text" onclick="openAuth('login')">Log in</button>
+    <button class="btn primary" onclick="openAuth('signup')">Get started ↗</button>
+  </div>
+  <div class="actions" id="userActions" style="display:none">
+    <button class="btn text" onclick="logout()">Log out</button>
+    <button class="btn primary" onclick="showApp()">Open app ↗</button>
+  </div>
+</header>
+
+<main id="landing">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">A little less scroll. A lot more life.</div>
+      <h1>MAKE<br>ROOM<br><span>FOR MORE.</span></h1>
+      <p class="hero-copy">A space for the things you save but never do. Discover ideas, try something new, share what you make, and turn your screen time into your own time.</p>
+      <div class="hero-cta">
+        <button class="btn primary" onclick="openAuth('signup')">Find your thing ↗</button>
+        <a class="btn" href="#manifesto">Explore UNKNOWN</a>
+      </div>
+      <div class="micro">YOUR TIME. YOUR TASTE. YOUR NEXT CHAPTER.</div>
+    </div>
+    <div class="hero-art">
+      <div class="orb"></div>
+      <div class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=800&q=75" alt="Cinematic night sky" width="800" height="1000" loading="eager">
+      </div>
+      <div class="float-card one"><small>TONIGHT'S MOOD</small><b>Out of office.</b><small>IN YOUR OWN WORLD ✦</small></div>
+      <div class="float-card two"><small>YOUR NEXT IDEA</small><b>Make something.</b><small>NOT JUST A SAVED POST</small></div>
+    </div>
+  </section>
+
+  <section class="section" id="discover-preview">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">A world beyond the feed</div>
+        <h2>Find your next <span style="color:var(--pink)">something.</span></h2>
+      </div>
+      <p class="section-sub">Little sparks of inspiration, new rituals, creative experiments and moments worth remembering.</p>
+    </div>
+    <div class="mosaic">
+      <article class="tile"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=700&q=70" alt="" loading="lazy" width="700" height="900"><div class="tile-copy"><small>01 / SLOW DOWN</small><h3>Make an ordinary night feel different.</h3></div></article>
+      <article class="tile"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=500&q=70" alt="" loading="lazy" width="500" height="600"><div class="tile-copy"><small>02 / GO EXPLORE</small><h3>Find your scene.</h3></div></article>
+      <article class="tile"><img src="https://images.unsplash.com/photo-1455390582262-044c2597d2c0?auto=format&fit=crop&w=500&q=70" alt="" loading="lazy" width="500" height="600"><div class="tile-copy"><small>03 / CREATE</small><h3>Make a little mess.</h3></div></article>
+      <article class="tile"><img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=500&q=70" alt="" loading="lazy" width="500" height="600"><div class="tile-copy"><small>04 / GET INSPIRED</small><h3>Follow the feeling.</h3></div></article>
+      <article class="tile"><img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=500&q=70" alt="" loading="lazy" width="500" height="600"><div class="tile-copy"><small>05 / BE PRESENT</small><h3>Collect real moments.</h3></div></article>
+    </div>
+  </section>
+
+  <div class="ticker"><div class="ticker-track">MAKE ROOM FOR MORE ✳ KEEP YOUR CURIOSITY LOUD ✳ TAKE THE LONG WAY HOME ✳ MAKE ROOM FOR MORE ✳ KEEP YOUR CURIOSITY LOUD ✳ TAKE THE LONG WAY HOME ✳ </div></div>
+
+  <section class="atlas" id="field-atlas">
+    <div class="atlas-top">
+      <div>
+        <div class="eyebrow">THE UNKNOWN FIELD ATLAS / VOL. 001</div>
+        <h2 class="atlas-title">A thousand<br><span style="color:var(--lilac)">ways out.</span></h2>
+      </div>
+      <p class="atlas-note">Not a feed to finish. An open-ended visual archive for the curious. Dip in, follow a thread, leave with an idea.</p>
+    </div>
+    <div class="atlas-tools">
+      <div class="atlas-filters" id="atlasFilters">
+        <button class="active" data-filter="all">Everything</button>
+        <button data-filter="still">Stillness</button>
+        <button data-filter="color">Color studies</button>
+        <button data-filter="outside">Outside</button>
+        <button data-filter="make">Make things</button>
+      </div>
+      <span class="tiny" id="atlasCount">24 FRAMES</span>
+    </div>
+    <div class="atlas-grid" id="atlasGrid"></div>
+    <div class="atlas-load"><button class="btn" id="loadAtlas">Load more ↗</button></div>
+  </section>
+
+  <section class="motion-band">
+    <div class="motion-copy">
+      <div class="eyebrow">A LITTLE ATMOSPHERE</div>
+      <h2>Let the world<br>move.</h2>
+      <p>A quiet moving window for the in-between moments.</p>
+    </div>
+    <div class="motion-visual">
+      <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=800&q=70" preload="none">
+        <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+      </video>
+    </div>
+  </section>
+
+  <section class="manifesto" id="manifesto">
+    <div class="eyebrow" style="justify-content:center">Not another endless scroll</div>
+    <h2>Your feed should lead you <span>somewhere.</span></h2>
+    <p>UNKNOWN is a discovery space where entertainment meets intention. Browse what inspires you, pick one small thing, and make it part of your real life.</p>
+    <button class="btn primary" onclick="openAuth('signup')">Start somewhere ↗</button>
+  </section>
+
+  <section class="section" id="how">
+    <div class="eyebrow">Simple by design</div>
+    <h2>Scroll less. <span style="color:var(--pink)">Do more.</span></h2>
+    <div class="steps">
+      <div class="step"><div class="step-num">01 — DISCOVER</div><h3>Find your spark.</h3><p>Explore creative prompts, mini challenges, playlists of ideas and things worth trying.</p></div>
+      <div class="step"><div class="step-num">02 — MAKE IT YOURS</div><h3>Take it offline.</h3><p>Choose something that fits your day. Make, learn, move, notice, or simply be present.</p></div>
+      <div class="step"><div class="step-num">03 — SHARE THE MOMENT</div><h3>Leave a little trace.</h3><p>Post a photo or reflection, collect inspiration and see what everyone else is making.</p></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <a class="brand" href="#">UNKNOWN<i>.</i></a>
+    <span>Made for the moments between the scrolls.</span>
+    <span>© 2026 UNKNOWN.</span>
+  </footer>
+</main>
+
+<div class="app-shell" id="appShell">
+  <aside class="side app-side">
+    <a class="brand" href="#" onclick="showApp();return false" style="display:block;margin:0 0 20px 10px">UNKNOWN<i>.</i></a>
+    <div class="side-menu">
+      <button class="active" data-view="feed" onclick="navigate('feed')"><span>⌂</span> Home feed</button>
+      <button data-view="explore" onclick="navigate('explore')"><span>✳</span> Explore</button>
+      <button data-view="challenges" onclick="navigate('challenges')"><span>✦</span> Activities</button>
+      <button data-view="create" onclick="navigate('create')"><span>＋</span> Create post</button>
+      <button data-view="profile" onclick="navigate('profile')"><span>◉</span> My profile</button>
+    </div>
+    <div class="panel" style="margin-top:22px">
+      <div class="tiny">A NOTE TO SELF</div>
+      <p style="font:500 15px -apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;line-height:1.35;margin:8px 0 0">Be where your feet are.</p>
+    </div>
+  </aside>
+  <main class="app-main">
+    <section class="view active" id="view-feed">
+      <div class="feed-head">
+        <div><div class="eyebrow">YOUR LITTLE CORNER</div><h2>Good to see you<span style="color:var(--pink)">.</span></h2></div>
+        <button class="btn" onclick="navigate('create')">＋ Create</button>
+      </div>
+      <div class="stories" id="stories"></div>
+      <div id="feedPosts"></div>
+    </section>
+    <section class="view" id="view-explore">
+      <div class="eyebrow">CURATED FOR CURIOSITY</div>
+      <h2 class="view-title">Explore the feeling.</h2>
+      <p class="view-desc">A few directions to take your day.</p>
+      <div class="explore-grid">
+        <article class="explore-card"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=600&q=70" alt="" loading="lazy"><div><small>01 / RESET</small><h3>Slow evenings</h3></div></article>
+        <article class="explore-card"><img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=70" alt="" loading="lazy"><div><small>02 / CREATE</small><h3>Creative energy</h3></div></article>
+        <article class="explore-card"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=600&q=70" alt="" loading="lazy"><div><small>03 / CONNECT</small><h3>Find your people</h3></div></article>
+        <article class="explore-card"><img src="https://images.unsplash.com/photo-1455390582262-044c2597d2c0?auto=format&fit=crop&w=600&q=70" alt="" loading="lazy"><div><small>04 / FOCUS</small><h3>Make something</h3></div></article>
+        <article class="explore-card"><img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=600&q=70" alt="" loading="lazy"><div><small>05 / DISCOVER</small><h3>New experiences</h3></div></article>
+        <article class="explore-card"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=70" alt="" loading="lazy"><div><small>06 / NOTICE</small><h3>Outside moments</h3></div></article>
+      </div>
+    </section>
+    <section class="view" id="view-challenges">
+      <div class="eyebrow">A SMALL PLAN FOR TODAY</div>
+      <h2 class="view-title">Pick a little adventure.</h2>
+      <p class="view-desc">No pressure, no high stakes. Just something different.</p>
+      <div class="cards" id="challengeCards"></div>
+    </section>
+    <section class="view" id="view-create">
+      <div class="eyebrow">MAKE IT A MOMENT</div>
+      <h2 class="view-title">Put it out there.</h2>
+      <p class="view-desc">Share something you tried, made, noticed or want to remember.</p>
+      <div class="panel">
+        <form class="form" id="postForm">
+          <label>WHAT'S THE MOMENT?<input id="postTitle" placeholder="A little thing I did today..." required maxlength="70"></label>
+          <label>YOUR NOTE<textarea id="postText" placeholder="Tell the story behind it..." required maxlength="400"></textarea></label>
+          <label>IMAGE URL (OPTIONAL)<input id="postImage" type="url" placeholder="https://..."></label>
+          <button class="btn primary" type="submit">Publish to your feed ↗</button>
+        </form>
+      </div>
+    </section>
+    <section class="view" id="view-profile">
+      <div class="eyebrow">YOUR SPACE</div>
+      <h2 class="view-title">The person behind the posts.</h2>
+      <div class="panel" style="padding:0;overflow:hidden">
+        <div class="profile-cover"></div>
+        <div class="profile-info">
+          <div class="avatar" id="profileAvatar">U</div>
+          <h2 id="profileName" style="font:600 22px -apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;margin:8px 0 2px">Your profile</h2>
+          <p class="muted" id="profileBio" style="font-size:13px">Collecting moments, not screen time.</p>
+          <button class="btn" onclick="editProfile()">Edit profile</button>
+          <div class="stats">
+            <div class="stat"><b id="statPosts">0</b><span>POSTS</span></div>
+            <div class="stat"><b id="statLikes">0</b><span>HYPES</span></div>
+            <div class="stat"><b id="statDays">1</b><span>DAYS HERE</span></div>
+          </div>
+        </div>
+      </div>
+      <h3 style="font:600 17px -apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;margin:20px 0 10px">Your recent moments</h3>
+      <div id="myPosts" class="cards"></div>
+    </section>
+  </main>
+  <aside class="side app-right">
+    <div class="panel right-card">
+      <h4>Today's tiny ideas ✦</h4>
+      <div class="challenge-mini"><b>Take the scenic route</b><p>Notice three details you usually walk past.</p></div>
+      <div class="challenge-mini"><b>Make a mini moodboard</b><p>Collect five colors from things around you.</p></div>
+      <div class="challenge-mini"><b>Try a new recipe</b><p>Make something simple and share the result.</p></div>
+    </div>
+    <div class="panel right-card">
+      <h4>Your corner of UNKNOWN.</h4>
+      <p class="tiny" style="line-height:1.6">A reminder: you don't have to turn every moment into content. Some things are just yours.</p>
+    </div>
+  </aside>
+</div>
+
+<nav class="mobile-menu" id="mobileMenu" style="display:none">
+  <button class="active" onclick="navigate('feed')"><span>⌂</span>Home</button>
+  <button onclick="navigate('explore')"><span>✳</span>Explore</button>
+  <button onclick="navigate('challenges')"><span>✦</span>Ideas</button>
+  <button onclick="navigate('create')"><span>＋</span>Create</button>
+  <button onclick="navigate('profile')"><span>◉</span>Me</button>
+</nav>
+
+<div class="overlay" id="authOverlay" onclick="if(event.target===this)closeAuth()">
+  <div class="modal">
+    <button class="close" onclick="closeAuth()">×</button>
+    <div class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div>
+    <h2 id="authTitle">Create your space.</h2>
+    <p id="authSub">A place for inspiration that actually goes somewhere.</p>
+    <form class="form" id="authForm">
+      <label id="nameField">YOUR NAME<input id="authName" placeholder="What should we call you?"></label>
+      <label>EMAIL<input id="authEmail" type="email" placeholder="you@example.com" required></label>
+      <label>PASSWORD<input id="authPassword" type="password" placeholder="At least 6 characters" minlength="6" required></label>
+      <button class="btn primary" id="authSubmit" type="submit">Create account ↗</button>
+    </form>
+    <div class="switch-auth"><span id="switchText">Already have an account?</span> <button id="switchButton" onclick="switchAuth()">Log in</button></div>
+    <p class="tiny" style="margin:14px 0 0">Demo only: profile is stored in this browser.</p>
+  </div>
+</div>
+
+<div class="overlay" id="editOverlay" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal">
+    <button class="close" onclick="document.getElementById('editOverlay').classList.remove('open')">×</button>
+    <div class="eyebrow">MAKE IT YOURS</div>
+    <h2>Edit profile.</h2>
+    <form class="form" id="editForm">
+      <label>DISPLAY NAME<input id="editName" required></label>
+      <label>USERNAME<input id="editHandle" required></label>
+      <label>BIO<textarea id="editBio" maxlength="120"></textarea></label>
+      <button class="btn primary">Save changes</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+let authMode='signup';
+let user=JSON.parse(localStorage.getItem('unknown_user')||'null');
+let posts=JSON.parse(localStorage.getItem('unknown_posts')||'null');
+
+const seed=[
+  {user:'mila.nights',name:'Mila',time:'12 min ago',title:'A night with no particular plan.',text:'Went out to find one interesting color in the city. Came back with a camera roll full of little moments.',img:'https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=700&q=70',likes:128,tag:'NOTICE'},
+  {user:'sora.jpg',name:'Sora',time:'38 min ago',title:'Made a tiny corner for ideas.',text:'Cleared my desk, put on a playlist and made a moodboard for absolutely no reason. 10/10 evening.',img:'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=700&q=70',likes:94,tag:'CREATE'},
+  {user:'ren.wav',name:'Ren',time:'1 hour ago',title:'A new place, same city.',text:'Took a different route home and found this little bookshop. Adding it to my list of places to return to.',img:'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=700&q=70',likes:76,tag:'EXPLORE'},
+  {user:'aya.afterhours',name:'Aya',time:'2 hours ago',title:'Sunday reset, but make it fun.',text:'Made a playlist for the week, tried a new breakfast and finally finished that sketch. Small wins count.',img:'https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=700&q=70',likes:153,tag:'RESET'},
+  {user:'noah.frames',name:'Noah',time:'3 hours ago',title:'Collected some blue.',text:'A little photo walk with one rule: only capture blue things. The world is full of tiny themes if you look for them.',img:'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=700&q=70',likes:61,tag:'PHOTO WALK'},
+  {user:'lena.notes',name:'Lena',time:'5 hours ago',title:'An offline hour.',text:'Phone down, book open, tea getting cold. I forgot how nice it is to do one thing at a time.',img:'https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?auto=format&fit=crop&w=700&q=70',likes:202,tag:'SLOW DOWN'}
+];
+if(!posts){posts=seed;localStorage.setItem('unknown_posts',JSON.stringify(posts))}
+
+const challenges=[
+  ['Make a five-color moodboard','CREATIVE','Collect five colors from your room, street or favorite objects and arrange them into a mini moodboard.','https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=500&q=70'],
+  ['Take a photo walk','NOTICE','Pick a theme — shadows, blue things, reflections — and take five photos while exploring somewhere familiar.','https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=500&q=70'],
+  ['Make a new playlist','SOUND','Build a five-song soundtrack for a mood, a memory or the version of you you are becoming.','https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=500&q=70'],
+  ['Try a new recipe','MAKE','Choose a simple recipe you can safely make and give it your own twist.','https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=500&q=70'],
+  ['Write a tiny story','WORDS','Write a six-line story inspired by something you noticed today. No editing required.','https://images.unsplash.com/photo-1455390582262-044c2597d2c0?auto=format&fit=crop&w=500&q=70'],
+  ['Rearrange your space','RESET','Change one small corner of your room using things you already have.','https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=500&q=70']
+];
+
+function openAuth(mode){authMode=mode;updateAuth();$('#authOverlay').classList.add('open')}
+function closeAuth(){$('#authOverlay').classList.remove('open')}
+function switchAuth(){authMode=authMode==='signup'?'login':'signup';updateAuth()}
+function updateAuth(){
+  $('#authTitle').textContent=authMode==='signup'?'Create your space.':'Welcome back.';
+  $('#authSub').textContent=authMode==='signup'?'A place for inspiration that actually goes somewhere.':'Pick up where you left off.';
+  $('#nameField').style.display=authMode==='signup'?'block':'none';
+  $('#authSubmit').textContent=authMode==='signup'?'Create account ↗':'Log in ↗';
+  $('#switchText').textContent=authMode==='signup'?'Already have an account?':'New to UNKNOWN?';
+  $('#switchButton').textContent=authMode==='signup'?'Log in':'Create an account';
+}
+$('#authForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const email=$('#authEmail').value.trim().toLowerCase(),password=$('#authPassword').value;
+  if(authMode==='signup'){
+    user={name:$('#authName').value.trim()||'New member',email,handle:email.split('@')[0].replace(/[^a-z0-9_.]/g,'')||'newmember',bio:'Collecting moments, not screen time.'};
+    localStorage.setItem('unknown_user',JSON.stringify(user));
+    localStorage.setItem('unknown_demo_password',password);
+  }else{
+    const saved=JSON.parse(localStorage.getItem('unknown_user')||'null');
+    if(!saved||saved.email!==email||localStorage.getItem('unknown_demo_password')!==password){toast('No matching demo account. Create one first.');return}
+    user=saved;
+  }
+  closeAuth();showApp();
+});
+
+function home(){if(user)showApp();else window.scrollTo({top:0,behavior:'smooth'})}
+function showApp(){
+  if(!user){openAuth('signup');return}
+  $('#landing').style.display='none';
+  $('#appShell').style.display='grid';
+  $('#publicActions').style.display='none';
+  $('#userActions').style.display='flex';
+  $('#mobileMenu').style.display='flex';
+  renderAll();navigate('feed');window.scrollTo(0,0);
+}
+function logout(){
+  user=null;
+  $('#landing').style.display='block';
+  $('#appShell').style.display='none';
+  $('#publicActions').style.display='flex';
+  $('#userActions').style.display='none';
+  $('#mobileMenu').style.display='none';
+  window.scrollTo(0,0);
+}
+function navigate(v){
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+  $('#view-'+v).classList.add('active');
+  document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===v));
+  $('#mobileMenu').querySelectorAll('button').forEach((x,i)=>x.classList.toggle('active',['feed','explore','challenges','create','profile'][i]===v));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(v==='profile')renderProfile();
+}
+function toast(t){const el=document.createElement('div');el.className='toast';el.textContent=t;document.body.append(el);setTimeout(()=>el.remove(),2200)}
+function renderFeed(){
+  const stories=['mila.nights','sora.jpg','ren.wav','aya.afterhours','noah.frames','lena.notes'];
+  const avatars=['1534528741775-53994a69daeb','1500648767791-00dcc994a43e','1506794778202-cad84cf45f1d','1531123897727-8f129e1688ce','1507003211169-0a1dd7228f2d','1544005313-94ddf0286df2'];
+  $('#stories').innerHTML=stories.map((s,i)=>`<div class="story"><div class="story-ring"><img src="https://images.unsplash.com/photo-${avatars[i]}?w=80&q=60" alt="" loading="lazy" width="80" height="80"></div>${s.split('.')[0]}</div>`).join('');
+  $('#feedPosts').innerHTML=posts.map((p,i)=>`<article class="post"><div class="post-top"><div class="post-user"><img src="https://images.unsplash.com/photo-${avatars[i%4]}?auto=format&fit=crop&w=80&q=60" alt="" loading="lazy" width="32" height="32"><div><b style="font-size:12px">@${esc(p.user)}</b><div class="tiny">${esc(p.time||'Just now')}</div></div></div><span class="tiny">✦ ${esc(p.tag||'MOMENT')}</span></div><div class="post-photo"><img src="${esc(p.img)}" alt="" loading="lazy"><span>${esc(p.tag||'MOMENT')}</span></div><div class="post-body"><b style="font:600 15px -apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif">${esc(p.title||'A little moment.')}</b><p>${esc(p.text||'')}</p><div class="post-actions"><button onclick="hype(${i})">♡ ${p.likes||0} Hype</button><button onclick="toast('Saved to your inspiration list.')">↗ Save</button></div></div></article>`).join('');
+}
+function renderChallenges(){
+  $('#challengeCards').innerHTML=challenges.map((c,i)=>`<article class="challenge"><img src="${c[3]}" loading="lazy" alt=""><div class="challenge-content"><small>${c[1]} / 15–30 MIN</small><h3>${c[0]}</h3><p>${c[2]}</p><button class="btn" onclick="startChallenge(${i})">Try this idea ↗</button></div></article>`).join('');
+}
+function startChallenge(i){$('#postTitle').value=challenges[i][0];$('#postText').value='I tried this idea today. ';navigate('create');toast('Idea added to your post.')}
+function hype(i){posts[i].likes=(posts[i].likes||0)+1;localStorage.setItem('unknown_posts',JSON.stringify(posts));renderFeed();toast('A little hype sent ✦')}
+$('#postForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  posts.unshift({user:user.handle,name:user.name,time:'Just now',title:$('#postTitle').value,text:$('#postText').value,img:$('#postImage').value||'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=70',likes:0,tag:'YOUR MOMENT'});
+  localStorage.setItem('unknown_posts',JSON.stringify(posts));
+  e.target.reset();renderFeed();renderProfile();navigate('feed');toast('Your moment is on the feed ✦');
+});
+function renderProfile(){
+  if(!user)return;
+  $('#profileAvatar').textContent=(user.name||'U')[0].toUpperCase();
+  $('#profileName').textContent=user.name;
+  $('#profileBio').textContent=user.bio||'';
+  const mine=posts.filter(p=>p.user===user.handle);
+  $('#statPosts').textContent=mine.length;
+  $('#statLikes').textContent=mine.reduce((a,p)=>a+(p.likes||0),0);
+  $('#statDays').textContent='1';
+  $('#myPosts').innerHTML=mine.length?mine.map(p=>`<div class="challenge"><img src="${esc(p.img)}" loading="lazy" alt=""><div class="challenge-content"><small>${esc(p.tag||'YOUR MOMENT')}</small><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div></div>`).join(''):'<p class="muted" style="font-size:13px">Your first post is waiting to happen.</p>';
+}
+function editProfile(){
+  $('#editName').value=user.name;$('#editHandle').value=user.handle;$('#editBio').value=user.bio||'';
+  $('#editOverlay').classList.add('open');
+}
+$('#editForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const old=user.handle;
+  user.name=$('#editName').value.trim();
+  user.handle=$('#editHandle').value.trim().replace(/^@/,'');
+  user.bio=$('#editBio').value.trim();
+  posts.forEach(p=>{if(p.user===old)p.user=user.handle});
+  localStorage.setItem('unknown_user',JSON.stringify(user));
+  localStorage.setItem('unknown_posts',JSON.stringify(posts));
+  $('#editOverlay').classList.remove('open');
+  renderAll();toast('Profile updated.');
+});
+
+/* Atlas — lighter batches, smaller images, hard limit for mobile performance */
+let atlasIndex=0, atlasFilter='all';
+const ATLAS_MAX=96; // was 1200
+const BATCH=24;
+const atlasThemes=['still','color','outside','make'];
+const atlasLabels={still:['AFTER HOURS','SOFT FOCUS','SLOW LIVING','QUIET CORNERS'],color:['CHROMATIC STUDY','COLOR THEORY','PALETTE HUNT','TONE / TEXTURE'],outside:['GO SOMEWHERE','OPEN AIR','CITY TEXTURES','THE LONG WAY'],make:['WORK IN PROGRESS','HANDS ON','IDEA IN MOTION','MADE BY YOU']};
+
+function addAtlasBatch(count=BATCH){
+  const grid=$('#atlasGrid');
+  if(!grid)return;
+  const end=Math.min(atlasIndex+count,ATLAS_MAX);
+  const frag=document.createDocumentFragment();
+  for(let n=atlasIndex;n<end;n++){
+    const theme=atlasThemes[n%4], label=atlasLabels[theme][Math.floor(n/4)%4];
+    const card=document.createElement('article');
+    card.className='atlas-item';
+    card.dataset.theme=theme;
+    const img=document.createElement('img');
+    img.loading='lazy';
+    img.decoding='async';
+    img.alt='Frame '+(n+1);
+    img.width=400;
+    img.height=500;
+    // Smaller images for mobile performance
+    img.src='https://picsum.photos/seed/unknown-f'+(n+1)+'/400/500';
+    const tag=document.createElement('span');
+    tag.textContent=String(n+1).padStart(3,'0')+' / '+label;
+    card.append(img,tag);
+    frag.append(card);
+  }
+  grid.append(frag);
+  atlasIndex=end;
+  $('#atlasCount').textContent=atlasIndex+' FRAMES';
+  const btn=$('#loadAtlas');
+  if(atlasIndex>=ATLAS_MAX){btn.textContent='Archive open';btn.disabled=true}
+  applyAtlasFilter();
+}
+function applyAtlasFilter(){
+  document.querySelectorAll('.atlas-item').forEach(el=>{
+    el.style.display=atlasFilter==='all'||el.dataset.theme===atlasFilter?'':'none';
+  });
+}
+$('#loadAtlas')?.addEventListener('click',()=>addAtlasBatch(BATCH));
+$('#atlasFilters')?.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-filter]');
+  if(!b)return;
+  atlasFilter=b.dataset.filter;
+  document.querySelectorAll('#atlasFilters button').forEach(x=>x.classList.toggle('active',x===b));
+  applyAtlasFilter();
+});
+addAtlasBatch(BATCH);
+
+function renderAll(){renderFeed();renderChallenges();renderProfile()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+if(user){$('#publicActions').style.display='none';$('#userActions').style.display='flex'}
+</script>
+</body>
+</html>
